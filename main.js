@@ -109,7 +109,7 @@ function createBook(id, title, author, category = "General", year = new Date().g
     };
 }
 //example:
-let book1 = createBook(1, "JavaScript Basics", "Yacoub" , "Programming", 2010, "B2", 2  );
+const book1 = createBook(1, "JavaScript Basics", "Yacoub" , "Programming", 2010, "B2", 2  );
 
 console.log(book1);
 console.log(book1.location.shelf); // Accessing nested property 
@@ -208,17 +208,16 @@ console.log(bookz.id);  //  53
 //  If found, it returns the book object; 
 // otherwise, it returns "Book Not Found".
 const getBookById = (id) => {
-    for (let i = 0; i < library.length; i++) {
-        if (library[i].id === id) {
-            return library[i];
-        }
-    }
-
-    return "Book Not Found";
+    return library.find(function(book) {
+        return book.id === id;
+    });
 };
 
 // Example
 console.log(getBookById(2));
+
+console.log(getBookById(250)); // Book Not Found
+
 
 //8. Use lexical scope inside a function `libraryStats()`.
 // Function using lexical scope
@@ -247,20 +246,18 @@ const book5 = {
     category: "language",
     year: 2011
 };
+//use filter method to get books older than 10 years
 addBooks(book5);
 console.log( `library ${library.length} books` );
 const getOldBooks = () => {
-    let result = [];
-    let currentYear = new Date().getFullYear(); // Get the current year
+    let currentYear = new Date().getFullYear();
 
-    for (let i = 0; i < library.length; i++) {
-        if (currentYear - library[i].year > 10) {
-            result.push(library[i]);
-        }
-    }
-
-    return result;
+    return library.filter(function(book) {
+        return currentYear - book.year > 10;
+    });
 };
+// Example
+console.log(getOldBooks());
 
 // Example
 console.log(getOldBooks());// Returns an array of books older than 10 years
@@ -304,7 +301,8 @@ function countBooksByAuthor() {
     return library.reduce(function (result, book) {
         //result = object we are building up
         //book = current book being processed
-        //book is each item in the library array, one at a time
+        //book is each item in the library array, 
+        // one at a time
         if (result[book.author]) {
             result[book.author]++;
         } else {
@@ -336,10 +334,10 @@ printAllBooks();
 
 
 function searchBooks(keyword) {
+    //use filter 
     let result = [];
     let lowerKeyword = keyword.toLowerCase();
-    //// toLowerCase() -> makes everything small letters
-
+    // toLowerCase() -> makes everything small letters
     library.forEach(function (book) {
 // includes() -> checks if word is INSIDE a string
 
@@ -418,22 +416,23 @@ const defaultSettings = {
     theme:"light",
     language:"English",
     booksPerPage: 10,
-    showCovers: true
+    showCovers: true,
+    con : function() {       
+         console.log("This is a method in defaultSettings");
+    }   
 };
 
 const userSettings = {
     theme:       "dark",   // overrides default
     language:    "Arabic"  // overrides default
 };
+//const anyobj = Object.create(defaultSettings);
 
 // Merge: start with {}, copy defaultSettings, then userSettings on top
-const finalSettings = Object.assign({}, defaultSettings, userSettings);
-console.log(finalSettings);
-
-
+const finalSettings = Object.assign({}, defaultSettings);
+console.log( 'result',defaultSettings.con);
 // Add all books to library
 addBooks(book1, book12, book13, book);
-
 // Final output
 console.log("===== ALL BOOKS =====");
 printAllBooks();
